@@ -1,0 +1,24 @@
+
+name: Build JamFi for Orange Pi One
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build JamFi base image
+        uses: armbian/build@main
+        with:
+          armbian_token: ${{ secrets.GITHUB_TOKEN }}
+          armbian_board: orangepione
+          armbian_branch: main
+          armbian_kernel_branch: current
+          armbian_release: bookworm
+          armbian_target: build
+          armbian_ui: minimal
+          armbian_runner_clean: "yes"
